@@ -4,30 +4,34 @@ function App() {
     const [state, setState] = useState("player");
 
     return (
-      <>
-          <div className={"gameCard"}>
-              <h1>Correlations</h1>
-              <section id={"difficulty"}>
-                  {state === "player" && <Player goToDifficulty={() => setState("difficulty")} />}
-                  {state === "difficulty" && <Difficulty
-                      goToEasyInput={() => setState("easyInput")}
-                      goToMediumInput={() => setState("mediumInput")}
-                      goToHardInput={() => setState("hardInput")}/>}
+        <>
+            <div className={"gameCard"}>
+                <h1>Correlations</h1>
+                <section id={"difficulty"}>
+                    {state === "player" && <Player goToDifficulty={() => setState("difficulty")}/>}
 
-                  {state === "easyInput" && <EasyInput />}
-                  {state === "mediumInput" && <MediumInput />}
-                  {state === "hardInput" && <HardInput />}
-              </section>
-          </div>
-      </>
-  );
+                    {state === "difficulty" && <DifficultyInput
+                        goToEasyInput={() => setState("easyInput")}
+                        goToMediumInput={() => setState("mediumInput")}
+                        goToHardInput={() => setState("hardInput")}/>}
+
+                    {state === "easyInput" && <EasyInput
+                        goToGuess={() => setState("guessInput")}/>}
+
+                    {state === "mediumInput" && <MediumInput/>}
+                    {state === "hardInput" && <HardInput/>}
+                    {state === "guessInput" && <GuessInput/>}
+                </section>
+            </div>
+        </>
+    );
 }
 
 type PlayerProps = {
     goToDifficulty: () => void;
 }
 
-function Player({ goToDifficulty }: PlayerProps) {
+function Player({goToDifficulty}: PlayerProps) {
     return (
         <>
             <button className={"difficultyButton"} onClick={goToDifficulty}>1 Player</button>
@@ -42,7 +46,7 @@ type DifficultyProps = {
     goToHardInput: () => void;
 }
 
-function Difficulty({ goToEasyInput, goToMediumInput, goToHardInput }: DifficultyProps) {
+function DifficultyInput({goToEasyInput, goToMediumInput, goToHardInput}: DifficultyProps) {
     return (
         <>
             <button className={"difficultyButton"} onClick={goToEasyInput}>Easy</button>
@@ -52,7 +56,11 @@ function Difficulty({ goToEasyInput, goToMediumInput, goToHardInput }: Difficult
     );
 }
 
-function EasyInput() {
+type EasyInputProps = {
+    goToGuess: () => void;
+}
+
+function EasyInput({goToGuess}: EasyInputProps) {
     return (
         <>
             <p>Hint Word</p>
@@ -63,7 +71,7 @@ function EasyInput() {
                 <input key={index} type="text"/>
             ))}
 
-            <button>Submit</button>
+            <button onClick={goToGuess}>Submit</button>
         </>
     );
 }
@@ -93,6 +101,25 @@ function HardInput() {
             <p>Guess Words</p>
             {Array.from({length: 7}).map((_, index) => (
                 <input key={index} type="text"/>
+            ))}
+
+            <button>Submit</button>
+        </>
+    );
+}
+
+function GuessInput() {
+    return (
+        <>
+            <p><b>Hint Word</b></p>
+            <p>Placeholder Bread</p>
+
+            <p><b>Guess the Words</b></p>
+            {Array.from({length: 3}).map((_, index) => (
+                <>
+                    <p>Placeholder</p>
+                    <input key={index} type="text"/>
+                </>
             ))}
 
             <button>Submit</button>
